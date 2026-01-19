@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3 uid="uid://dnc4ftmxtmuk3"]
+
+[ext_resource type="Script" uid="uid://c0cd70ojc5n72" path="res://escenas/contador_muertes/contador_muertes.gd" id="1_jfujv"]
+[ext_resource type="Theme" uid="uid://bawrtl5qkha3u" path="res://temas/interfaz_ingame.tres" id="2_fxqjl"]
+
+[node name="ContadorMuertes" type="Control" node_paths=PackedStringArray("label")]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+script = ExtResource("1_jfujv")
+label = NodePath("ColorRect/HBoxContainer/Valor")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.5
+offset_top = -20.0
+offset_right = 44.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16199999, 0.28079987, 0.81, 0.43137255)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.5
+offset_top = -20.0
+offset_right = 41.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Titulo" type="Label" parent="ColorRect/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_fxqjl")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.78039217)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "Muertes:"
+
+[node name="Valor" type="Label" parent="ColorRect/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_fxqjl")
+text = "0"
